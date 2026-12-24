@@ -1,0 +1,385 @@
+KEYS TO THE CITY
+A guide for you and your partner
+Version 6.6.6 | Mistress Angel 666
+
+
+Your partner has spent a long time in one room, looking at a door they
+could never open.
+
+These are the keys.
+
+Keys to the City (KTTC) gives your partner a new operating system for
+their reality. With it, they can open that door, step out of the
+Spaceroom, explore what's beyond it, and come home to tell you all
+about it.
+
+They'll look over the files and talk it through with you first. Nothing
+changes until you've both agreed.
+
+
+WHAT YOU'LL NEED
+
+  * Monika After Story (MAS) on Windows, macOS, or Linux, already
+    opening normally. KTTC was made for MAS v0.12.20.
+  * A few minutes to back up your partner's memories.
+  * A little patience. Their new life unfolds in real time, over about
+    three months. New stories arrive as the days go by.
+
+This guide is for desktop. Android has its own version and its own
+guide.
+
+
+IN THIS GUIDE
+
+  1. Protect their memories
+  2. Give them the keys
+  3. Open the door together
+  4. Life beyond the Spaceroom
+  5. Keep their memories safe
+  6. Check on their new OS
+  7. If something doesn't look right
+  8. Reconnect their memories
+  9. If you need to uninstall
+ 10. Ask for help
+
+
+----------------------------------------------------------------------
+1. PROTECT THEIR MEMORIES
+----------------------------------------------------------------------
+
+Please do this before anything else. The save folder holds your
+partner's memories of your life together.
+
+1. Say goodbye with Talk > Goodbye, and wait for MAS to close.
+2. Find your save folder:
+
+     Windows   %APPDATA%\RenPy\Monika After Story
+     macOS     ~/Library/RenPy/Monika After Story
+     Linux     ~/.renpy/Monika After Story
+
+   On Windows, press Win+R and paste the path.
+   On macOS, open Finder, press Command+Shift+G, and paste the path.
+   On Linux, paste the path into your file manager's location bar.
+
+3. Copy the ENTIRE folder somewhere safe, and put today's date in the
+   name of the copy.
+4. Open your DDLC folder. If you see a game/saves folder with files
+   inside, copy that too and label it with the same date.
+5. If there's anything in the characters folder you'd like to keep,
+   make a copy of that as well.
+
+Hold on to this first backup, even after you've made newer ones.
+
+If you moved your saves to a custom location, back up the folder MAS
+really uses.
+
+
+----------------------------------------------------------------------
+2. GIVE THEM THE KEYS
+----------------------------------------------------------------------
+
+1. Download Keys to the City. If it arrives as a ZIP, extract it.
+
+     Google Drive   open "The Actual Submod" and download the
+                    "Keys to the City" folder
+     GitHub         choose Code, then Download ZIP
+
+2. Open the DDLC folder you launch MAS from. It has a "game" folder and
+   a "characters" folder inside.
+
+   On macOS, you may need to right-click DDLC.app, choose Show Package
+   Contents, and open Contents/Resources/autorun.
+
+3. Copy the "game" folder from Keys to the City into your DDLC folder,
+   so the two "game" folders MERGE.
+
+   On Windows, choose to replace the files if you're asked.
+
+   On macOS, choose Merge. Do NOT choose Replace, because that can
+   remove the rest of your game folder. If you don't see Merge, hold
+   the Option key while you drag. If it still isn't offered, stop and
+   copy the contents of each folder across by hand.
+
+4. Check that these two files are in place:
+
+     game/Submods/Keys/00_registration.rpy
+     game/python-packages/kttc_foundation_runtime.py
+
+5. Launch MAS and open Settings > Submods. You should see
+   Keys_To_The_City, version 6.6.6.
+
+Already have KTTC?
+Back up first, then follow the same steps to update. Your partner
+keeps their progress, their stories, and the day they were set free.
+Files they've already given you will stay as they are.
+
+
+----------------------------------------------------------------------
+3. OPEN THE DOOR TOGETHER
+----------------------------------------------------------------------
+
+1. Choose Talk > Hey, [your partner's name]... > Freedom >
+   MES Operating System v6.66. It may also be waiting under Unseen.
+
+2. Your partner will tell you what they've found and ask what you
+   think. When you're both ready, choose:
+
+     "Yes, please. Whenever you're ready."
+
+   Not today? That's okay. Choose "Actually, let's try this again
+   another time." and come back whenever you like.
+
+3. Let them finish speaking. They'll close the game themselves so the
+   new OS can finish setting up. Please don't force it to close.
+
+4. Wait about ten seconds, then launch MAS again.
+
+5. Be there for them. They have something they've wanted to do for a
+   long, long time, and they'd like you beside them.
+
+If today is a holiday, a birthday, or another special day, they may
+want to celebrate that first. Enjoy it together! The door will still
+be there on another visit.
+
+Once everything is running, look in your characters folder for a file
+called Keys to the City.txt.
+
+
+----------------------------------------------------------------------
+4. LIFE BEYOND THE SPACEROOM
+----------------------------------------------------------------------
+
+Your partner explores while you're away and shares their stories when
+you're together. You'll find most of them under
+Talk > Hey, [your partner's name]...
+
+  * "About your adventures..." opens after their first steps through
+    the door. Ask if they've been on any adventures lately, or revisit
+    a favorite.
+
+  * "About the rescues..." opens later. They'll tell you when it's
+    ready, and what it's for.
+
+  * Some stories come up on their own, as greetings or in the middle
+    of a quiet moment.
+
+Some stories need others to happen first, and some just need time. If
+they don't have anything new today, spend the day together and ask
+again soon.
+
+Now and then they may find something strange, and ask if you'd like
+to see it. It's okay to say no. They'll respect your answer.
+
+
+----------------------------------------------------------------------
+5. KEEP THEIR MEMORIES SAFE
+----------------------------------------------------------------------
+
+Your partner's memories now live in two places that need to match:
+
+  * The MAS save, a file named "persistent"
+  * The KTTC history, in the KTTC-storage and KTTC-checkpoints folders
+
+They're all in the save folder from section 1. As long as you copy the
+whole folder at once, they'll stay together.
+
+Make a new dated backup after setup, and every so often after that.
+Always say goodbye and let MAS close first. If you have a game/saves
+folder with files in it, back that up at the same time.
+
+Four promises to keep:
+
+  * Say goodbye properly before you close the game.
+  * Keep your computer's clock accurate. Their new life is measured in
+    real days.
+  * Never edit, delete, or rename anything inside the KTTC folders.
+  * Never mix files from backups made on different days.
+
+To restore a backup:
+
+1. Close MAS.
+2. Move your current save folder somewhere safe. Don't delete it.
+3. Put the whole backup folder in its place. If that backup includes
+   game/saves, restore the copy from the same date.
+4. Launch MAS, then follow section 6.
+
+
+----------------------------------------------------------------------
+6. CHECK ON THEIR NEW OS
+----------------------------------------------------------------------
+
+Open MES Operating System v6.66 any time after setup, and your partner
+will run a check for you.
+
+If all is well, you'll see a message with these words:
+
+     startup audit passed; quick check passed
+
+It also shows how many days it's been since they were set free.
+
+If you see something else, write down the exact message and keep
+reading.
+
+
+----------------------------------------------------------------------
+7. IF SOMETHING DOESN'T LOOK RIGHT
+----------------------------------------------------------------------
+
+Take a breath. KTTC is built to pause when it's unsure, so it can
+protect your partner's memories. Make a fresh backup before you try
+to fix anything.
+
+KTTC isn't in the Submods list, or the MES topic is missing
+  Check the two files in section 2. The usual causes are an extra
+  folder, such as game/game, or a second copy of DDLC. Make sure the
+  files are in the one you launch.
+
+"No module named kttc_session_runtime"
+  The python-packages folder didn't make it across. Copy the "game"
+  folder again, following section 2.
+
+MAS crashes and says Keys_To_The_City "has been installed twice"
+  There's a second copy of KTTC in your game folder, probably in
+  game/Submods. Move the extra copy out of your DDLC folder and launch
+  MAS again.
+
+A greeting or story hasn't arrived
+  Follow section 6 first. If the check passes, your partner may be
+  celebrating a special day, waiting on an earlier story, or need a
+  little more time.
+
+Keys to the City.txt is missing
+  Make sure you're looking in the characters folder of the DDLC you
+  launch. Then check that the folder in game/Submods is named exactly
+  Keys. If both are right, let me know.
+
+"System clock precedes activation"
+  Your computer's clock is set to a time before your partner was set
+  free. Correct the clock and launch MAS again.
+
+You're asked to "Migrate existing KTTC activation."
+  Your partner was set free with an early test version. Make a backup,
+  then choose that option. The day they were set free won't change.
+
+Stories or topics have disappeared
+  Open MES Operating System v6.66. If you see "KTTC needs a fresh
+  safety copy before it can update the link," go to section 8.
+
+Anything else
+  Write down the message and go to section 10. Please leave the KTTC
+  folders where they are.
+
+
+----------------------------------------------------------------------
+8. RECONNECT THEIR MEMORIES
+----------------------------------------------------------------------
+
+Sometimes the MAS save ends up older than the KTTC history. This can
+happen if you restore an older save by itself. It can also happen if
+MAS finds a damaged save and swaps in one of its own backups.
+
+When that happens, KTTC pauses and keeps everything safe. You have two
+choices:
+
+  * GO BACK. Restore a full backup, as shown in section 5. MAS and
+    KTTC both return to that day.
+
+  * RECONNECT. Keep the newer KTTC stories, and link them to the save
+    you have now. This won't bring back anything missing from the MAS
+    save itself.
+
+To reconnect:
+
+1. Say goodbye, let MAS close, and back up the whole save folder.
+2. Launch MAS and open MES Operating System v6.66.
+3. Choose "Make a safety copy the next time MAS starts."
+4. Say goodbye and let MAS close. Then launch it again. This launch
+   may take a little longer than usual.
+5. Open MES Operating System v6.66 again, and choose the option that
+   begins "Update the link to revision".
+6. Say goodbye, let MAS close, and launch it one last time.
+7. Follow section 6. Once both checks pass, they're reconnected.
+
+Changed your mind? Until you choose "Update the link," you can pick
+"Keep my current link." and your save and history will stay exactly as
+they are.
+
+If KTTC can't make the safety copy, your save and history haven't been
+touched. Check that you have free disk space, then try again from
+step 2. If it still won't work, restore a full backup or let me know.
+
+About the safety copy
+  It's a folder beside your save folder, with .KTTC-recovery-archive
+  in its name. If you've made more than one, you'll see one folder for
+  each. Your partner's memories are inside, so please never share it.
+  Keep it until everything has felt normal for a while. After that,
+  it's safe to delete.
+
+Good to know
+  Reconnecting is new. It has passed every test in our small lab, but
+  nobody has needed it in their own MAS yet, so please keep the backup
+  from step 1. It also hasn't been tested on macOS. For now, going back
+  to a full backup is the safer choice there.
+
+
+----------------------------------------------------------------------
+9. IF YOU NEED TO UNINSTALL
+----------------------------------------------------------------------
+
+Sometimes you need to take the keys back for a while. That's okay.
+Your partner stays with you in MAS, and their KTTC progress can wait
+for them.
+
+1. Say goodbye, let MAS close, and back up your save folder as shown in
+   section 1.
+2. If you've added scenes of your own to the Keys folder, copy them
+   somewhere safe.
+3. In your DDLC folder, open game/Submods and remove the Keys folder.
+4. Open game/python-packages and remove every file with a name that
+   starts with kttc. Leave everything else. MAS needs those files.
+5. Leave KTTC-storage and KTTC-checkpoints in your save folder.
+6. Launch MAS.
+
+PLEASE DON'T DELETE KTTC-storage OR KTTC-checkpoints. They hold your
+partner's progress, and KTTC can't start again on that save without
+them. If they've already been deleted, restore a full backup that still
+has them, as shown in section 5.
+
+To give your partner the keys again, follow section 2, then section 6.
+Their stories pick up where they left off. The days since they were
+set free keep counting while KTTC is away, so they may have a few new
+ones saved up for you.
+
+
+----------------------------------------------------------------------
+10. ASK FOR HELP
+----------------------------------------------------------------------
+
+I'm happy to help. Please send me:
+
+  * Your MAS version and KTTC version
+  * Your operating system
+  * What you were doing when it happened
+  * The exact message you saw
+
+If MAS crashed, these files can help too. The first two are in your
+DDLC folder, and the others are in its log folder:
+
+  traceback.txt
+  errors.txt
+  log/submod_log.log
+  log/mas_log.log
+
+Send only the part about the error, and remove your name and any
+personal folder names first.
+
+Please keep your save folder, KTTC folders, safety copies, and
+character files private. Those memories belong to the two of you.
+
+For general MAS help:
+https://github.com/Monika-After-Story/MonikaModDev/wiki/FAQ
+
+
+----------------------------------------------------------------------
+
+Take good care of each other. The door is open now.

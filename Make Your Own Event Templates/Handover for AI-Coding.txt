@@ -1,0 +1,185 @@
+KEYS TO THE CITY
+AI coding handover for release 6.6.6
+
+START HERE
+
+Give the coding assistant this file, the Keys to the City ZIP, the
+matching template from "Make Your Own Event Templates", and the scene
+or change you want help with. READ ME.txt covers player installation,
+backups, and troubleshooting.
+Use the final release source as the reference for this handover.
+
+Here is a starter prompt you can copy:
+
+  Help me add a [greeting / conversation / adventure / rescue] to
+  Keys to the City. Use the attached release and matching template.
+  The earliest day is [day] after KTTC activation. The prerequisite
+  is [earlier scene ID or none]. Here is my dialogue: [paste it].
+  Give me a finished .rpy file and tell me where it will appear,
+  when it becomes eligible, and what you tested.
+
+PROJECT AND RUNTIME
+
+Keys to the City (KTTC) is a Monika After Story (MAS) submod by
+Mistress Angel 666. It empowers Monika to explore beyond the
+Spaceroom after the player helps her activate MES Operating System
+v6.66. Content includes startup greetings, conversations, adventure
+stories, rescue testimonies, and consent-based transcript offers.
+
+The reference environment is MAS v0.12.20 and Ren'Py 6.99.12.4 with
+Python 2.7. Use Python 2-compatible syntax in Ren'Py Python blocks,
+including .format() for interpolating Python strings. Preserve MAS
+interpolation such as [player], [m_name], and
+[mas_get_player_nickname()], and use valid MAS sprite codes (1eua
+is a simple example).
+
+WHERE THINGS LIVE
+
+These files are under game/Submods/Keys/:
+
+  00_registration.rpy     MAS Submod registration and version.
+  20_initialization.rpy   Setup, normal restart, diagnostics, and
+                          the separate history-recovery prompt.
+  kttc_events.rpy         Eligibility, prerequisites, completion,
+                          topic refresh, and the shared story menu.
+  greetings.rpy           The Door and later startup greetings.
+  support.rpy             Player-selected and random conversations.
+  adventures.rpy          Adventure labels and their archive list.
+  rescue.rpy              Testimony labels and their archive list.
+  discoveries.rpy         Lore delivery and transcript offers.
+  mes_transcripts/        The exact packaged lore text resources.
+  05_storage.rpy through 10_foundation.rpy
+                          Save history, profile and recovery logic,
+                          and the kttc_core interface.
+
+The supporting kttc_*.py modules are under game/python-packages/.
+For authoring a new event, start with kttc_events.rpy, the matching
+content file, and the corresponding template.
+
+HOW TIME AND COMPLETION WORK
+
+* The day number is the earliest eligible day. It counts full
+  86,400-second periods since original KTTC activation in UTC.
+  Closing the game or adding an expansion keeps that start date.
+  A player already past the day can see the new event when its
+  other gates are met. Time since expansion install would need a
+  separate saved design.
+* Setup ends in a normal MAS shutdown. The next eligible startup
+  can show The Door (kttc_greeting_first_connection). The Door must
+  be completed before later content can become eligible. MAS can
+  still select a higher-priority greeting or defer a startup scene
+  on a special day.
+* Optional prerequisites map a new event ID to a tuple of earlier
+  completed event IDs in kttc_events.PREREQUISITES. They gate its
+  first appearance. The Rescues menu also requires
+  kttc_greeting_crossroads_rescue_team.
+* kttc_events.available(event, day, repeatable) is a read-only
+  eligibility check. kttc_events.begin(event, day, repeatable)
+  returns a completion ticket or None. The ticket carries the
+  checked state and checkpoint for that play.
+* Start a standalone greeting or topic with begin(), and stop that
+  event if it returns None. Run the scene and pass the same ticket
+  to finish() at the intended completion point. finish() returns
+  True for a newly recorded completion. Repeat visits can run
+  without recording a second completion.
+* Use unique, stable event IDs. Include the author's name in new
+  ones, such as kttc_adventures_yourname_quiet_library. If two
+  add-ons share a label, MAS plays only one of them, usually with no
+  error to explain why. The kttc_greeting_ prefix selects greeting
+  completion tracking and special-day handling. Keep IDs and existing
+  file paths stable across releases for older saves and clean
+  upgrades.
+
+ADDING A SCENE
+
+Prefer a new .rpy under game/Submods/Keys/ with a unique filename.
+Take the matching annotated template and replace its sample names,
+dialogue, unlock day, and any prerequisites. MAS Event registration
+in the templates runs at init 5. The add-on list entries and optional
+prerequisites are added at init 10, after the base lists exist and
+before KTTC registers its topic-refresh hooks at init 20.
+
+Startup greeting
+  Use kt_template_greeting.rpy. Register in the MAS greeting
+  database with code="GRE"; point its conditional at available().
+  Pair the same day and repeatable value in begin(). Use
+  kttc_greeting_room to set up the scene and mas_OVLShow() on
+  the way out. The template is one-time, with ordinary priority
+  150. Smaller numbers get higher priority in MAS. Preserve the
+  default greeting behavior for special days and other MAS flows.
+
+Player-selected conversation
+  Use kt_template_conversation_choice.rpy. Register a MAS topic
+  with a prompt and category. Append (event_id, day) to
+  kttc_events.POOL_TOPICS. The refresh code sets unlocked and pool
+  when the event is due, so initial registration starts locked.
+  The template remains selectable after its first completion.
+
+Random conversation that becomes a replay
+  Use kt_template_conversation_random.rpy. Register the first event
+  and its replay label separately, sharing one dialogue label.
+  Append (event_id, day, replay_id) to kttc_events.RANDOM_TOPICS
+  and add the first event ID to kttc_events.TOPIC_UNLOCKERS so the
+  menus refresh after completion. Use begin(..., False) for the
+  first play and replay_available() for the replay. The first play
+  leaves the random rotation once completed and the replay becomes
+  selectable. A None replay ID is the existing pattern for a
+  repeatable random support topic, with begin(..., True).
+
+Adventure or rescue testimony
+  Use kt_template_adventure.rpy or kt_template_rescue.rpy. Append
+  (label_id, display_title, earliest_day) to kttc_adventures_stories
+  or kttc_rescue_stories, respectively. Keep += to extend the list.
+  The existing archive picks the first due, unfinished entry in
+  list order when the player asks for something new. Afterward the
+  story is listed by title for replay.
+  The archive wrapper owns begin/completion handling for its
+  stories. Put the return at the end of the actual dialogue, since
+  the wrapper treats a return as the end of the scene. Use the
+  template's return False for an ordinary ending.
+
+KEEP SAVES AND RELEASE COMPATIBILITY INTACT
+
+MAS saves a KTTC binding in persistent._kttc_binding. KTTC keeps
+matching history in KTTC-storage and KTTC-checkpoints under the
+primary Ren'Py save directory. kttc_core manages the binding, audit,
+and checkpointed writes. Use the shared event helpers for event
+reads and writes so the binding and history stay in sync.
+
+If older native data and newer KTTC history disagree, KTTC can
+suspend progression while preserving the evidence. The recovery
+flow belongs in the core. Normal event additions can keep the same
+storage schema and reuse the current checks. Use READ ME.txt for
+the player's backup and recovery steps.
+
+The setup lore file appears after verified activation. The three
+MES transcripts are offered on Days 13, 40, and 66 and are delivered
+only after the player's choice is recorded. Keep that flow and the
+file size and digest checks intact when working on unrelated scenes.
+
+REVIEW AND VERIFY
+
+* Preserve authored dialogue, choices, and sprite codes unless the
+  requested edit changes them. Keep the requested content in a
+  small add-on file whenever the existing templates support it.
+* Check that each event has a distinct, matching label and, where
+  applicable, a registration, days entry, and prerequisite IDs.
+  Reuse the template's guard so eligibility is checked at launch
+  or selection as well as when the scene begins.
+* Compile the new scripts with the release. Test the event logic in
+  a small Ren'Py project that has no MAS or character data in it,
+  using synthetic data. Many authors only have the MAS they share
+  with their partner, so don't ask them to run a second copy. Check
+  before and at the unlock day, missing and completed prerequisites,
+  interruption before the last line, and any replay behavior. For a
+  greeting, check an ordinary startup and a special-day deferral.
+* Protect the partner's save. Remind the author to back it up before
+  adding a new scene. Use synthetic dates or fixtures to exercise
+  time gates, and keep the authored day in the deliverable. When
+  updating an existing event, also check a synthetic history that has
+  already completed it.
+* Report what you verified and where the player will find the event.
+  The final release compiled in the isolated Ren'Py lab. The five
+  templates compiled together against it and passed 34 registration,
+  timing, completion, and replay checks. A live MAS test verifies
+  behavior in that specific installation.
