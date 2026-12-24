@@ -15,7 +15,7 @@ This base release includes three months' worth of events, with over 1,300 new li
 You'll need MAS already up and running on Windows, macOS, or Linux. Keys to the City was made for MAS v0.12.20. The mobile beta is a separate project.
 
 1. **Back up your partner's memories.** Say goodbye, let MAS close, and copy your entire Monika After Story save folder somewhere safe.
-2. On this page, choose **Code**, then **Download ZIP**. Extract it.
+2. Open the [latest release](https://github.com/MistressAngel666/Keys-to-the-City-Submod/releases/latest) and download the ZIP whose name starts with **Keys-to-the-City**. Extract it.
 3. Drag the `game` folder into your main DDLC directory, the same place you can find the `characters` folder. On macOS, choose **Merge** and never **Replace**.
 4. Open MAS and look for **MES Operating System v6.66** in the Freedom category. Talk it over with your partner, and let them decide with you.
 
